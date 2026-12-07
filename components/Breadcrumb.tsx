@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/store';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
+import { FiChevronRight } from 'react-icons/fi';
 
 interface BreadcrumbProps {
   title: string;
@@ -10,11 +11,15 @@ interface BreadcrumbProps {
   path?: { label: string; href?: string }[];
 }
 
-const Breadcrumb: React.FC<BreadcrumbProps> = ({ title, currentPage, parentPage, path }) => {
+const Breadcrumb: React.FC<BreadcrumbProps> = ({
+  title,
+  currentPage,
+  parentPage,
+  path,
+}) => {
   const { language } = useAppStore();
   const isEn = language === 'en';
 
-  // If path is provided, extract links and current page
   let links: { label: string; href: string }[] = [];
   let current = currentPage || '';
 
@@ -33,67 +38,61 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ title, currentPage, parentPage,
   }
 
   return (
-    <div
-      className="relative w-full overflow-hidden flex flex-col justify-center items-center"
-      style={{
-        backgroundImage: "url('/assets/images/bridcumb_bg.png')",
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'center center',
-        backgroundSize: 'cover',
-        minHeight: '440px',
-        paddingTop: '110px',
-        paddingBottom: '50px',
-      }}
-    >
-      {/* Modern gradient overlay: radial illumination + deep emerald vignette */}
+    <section className="relative w-full overflow-hidden bg-[#0b2a10] pt-32 pb-16 sm:pt-36 sm:pb-20">
+      {/* Subtle botanical photo backdrop */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 40%, rgba(31, 157, 47, 0.45) 0%, rgba(2, 38, 5, 0.82) 60%, rgba(1, 20, 3, 0.94) 100%)',
-        }}
+        className="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-luminosity"
+        style={{ backgroundImage: "url('/assets/images/bridcumb_bg.png')" }}
       />
+      {/* Signature Hero Emerald + Gold wash */}
+      <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(15,92,27,0.95)_0%,rgba(8,36,12,0.92)_65%,rgba(184,125,20,0.45)_100%)]" />
+      <div className="absolute -top-24 right-1/4 w-[420px] h-[220px] bg-[#f5ba41]/20 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[380px] h-[200px] bg-[#1F9D2F]/30 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* Subtle ambient blur glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-[#4ade80]/15 rounded-full blur-[90px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-[1240px] mx-auto px-6 text-center w-full flex flex-col items-center justify-center">
-        {/* Animated Title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+      <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
+        {/* Eyebrow Pill */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-['Outfit'] font-extrabold text-[44px] sm:text-[56px] md:text-[68px] text-white mb-6 tracking-tight drop-shadow-lg"
+          transition={{ duration: 0.45 }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-xs font-bold tracking-[0.16em] uppercase text-[#f5ba41] mb-5"
+        >
+          <span>{isEn ? 'Falcon Herbs Egypt' : 'فالكون هيربس مصر'}</span>
+        </motion.div>
+
+        {/* Page Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.05 }}
+          className="font-['Outfit'] text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight mb-6"
         >
           {title}
         </motion.h1>
 
-        {/* Modern frosted glass arched badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
+        {/* Clean Breadcrumb Trail */}
+        <motion.nav
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="inline-flex items-center gap-3 sm:gap-4 px-8 sm:px-12 py-3 shadow-[0_15px_35px_rgba(0,0,0,0.35)] text-white font-medium text-sm sm:text-base tracking-wide flex-wrap justify-center border-t border-x border-white/20 backdrop-blur-xl"
-          style={{
-            backgroundColor: 'rgba(2, 50, 7, 0.88)',
-            borderRadius: '24px 24px 0 0',
-          }}
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-neutral-200"
+          aria-label="Breadcrumb"
         >
           {links.map((link, idx) => (
-            <Link
-              key={idx}
-              href={link.href}
-              className="text-white/80 hover:text-white transition-colors relative after:content-['/'] after:inline-block after:text-white/40 after:mx-2.5 sm:after:mx-3 font-['Plus_Jakarta_Sans'] font-medium"
-            >
-              {link.label}
-            </Link>
+            <React.Fragment key={idx}>
+              <Link
+                href={link.href}
+                className="text-neutral-200 hover:text-[#4ade80] transition-colors"
+              >
+                {link.label}
+              </Link>
+              <FiChevronRight className="w-3.5 h-3.5 text-white/40 rtl:rotate-180" />
+            </React.Fragment>
           ))}
-          <span className="text-[#80ed99] font-bold font-['Plus_Jakarta_Sans']">
-            {current}
-          </span>
-        </motion.div>
+          <span className="text-[#f5ba41] font-bold">{current}</span>
+        </motion.nav>
       </div>
-    </div>
+    </section>
   );
 };
 

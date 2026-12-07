@@ -89,7 +89,7 @@ const Service = () => {
   ];
 
   return (
-    <Layout title={isEn ? "Our Service - Kingdom Spices Herbs" : "خدماتنا - كينجدوم سبايسز هيربس"}>
+    <Layout title={isEn ? "Our Service - Falcon Herbs" : "خدماتنا - فالكون هيربس"}>
       
       {/* ── Modern Breadcrumb Area ── */}
       <Breadcrumb
@@ -98,12 +98,11 @@ const Service = () => {
       />
 
       {/* ── Section 1: Quality Herbs & Spices Solutions ── */}
-      <section className="py-24 lg:py-32 bg-white dark:bg-[#101a12]">
+      <section className="py-24 lg:py-32 bg-white dark:bg-[#0e1a10]">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
           
           <div className="mb-14">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F9D2F]/10 text-[#1F9D2F] font-bold text-xs uppercase tracking-widest mb-3">
-              <span>🌿</span>
               <span>{isEn ? "Integrated Solutions" : "حلول متكاملة"}</span>
             </span>
             <h2 className="font-['Outfit'] text-[34px] sm:text-[46px] font-extrabold text-neutral-900 dark:text-white tracking-tight leading-tight">
@@ -119,7 +118,7 @@ const Service = () => {
                 {mainServices.map((svc, idx) => (
                   <div
                     key={idx}
-                    className="p-8 rounded-3xl bg-[#FBFAF6] dark:bg-[#142316] border border-neutral-100 dark:border-white/5 relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 group modern-card"
+                    className="p-8 rounded-3xl bg-[#FBFAF6] dark:bg-[#132216] border border-neutral-100 dark:border-white/5 relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 group modern-card"
                   >
                     {/* Icon and Shape */}
                     <div className="relative mb-6">
@@ -169,12 +168,11 @@ const Service = () => {
       </section>
 
       {/* ── Section 2: Popular Services We Offer ── */}
-      <section className="py-24 bg-[#FBFAF6] dark:bg-[#0c140e]">
+      <section className="py-24 bg-[#FBFAF6] dark:bg-[#09130b]">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
           
           <div className="text-center max-w-xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F9D2F]/10 text-[#1F9D2F] font-bold text-xs uppercase tracking-widest mb-3">
-              <span>⚙️</span>
               <span>{isEn ? "Popular Capabilities" : "قدراتنا وخدماتنا"}</span>
             </span>
             <h2 className="font-['Outfit'] text-[34px] sm:text-[46px] font-extrabold text-neutral-900 dark:text-white tracking-tight">
@@ -186,7 +184,7 @@ const Service = () => {
             {popularServices.map((ps, idx) => (
               <div
                 key={idx}
-                className="relative p-8 rounded-3xl bg-white dark:bg-[#142316] border border-neutral-100 dark:border-white/5 shadow-md overflow-hidden modern-card group"
+                className="relative p-8 rounded-3xl bg-white dark:bg-[#132216] border border-neutral-100 dark:border-white/5 shadow-md overflow-hidden modern-card group"
               >
                 {/* Outlined Stroke Number */}
                 <div className="flex items-center justify-between mb-6">

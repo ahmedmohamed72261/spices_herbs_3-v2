@@ -85,7 +85,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
         setCopied(true);
         setTimeout(() => setCopied(false), 3000);
       }
-    } catch {}
+    } catch { }
   };
 
   const specFields = [
@@ -102,8 +102,10 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
   if (!product) {
     return (
       <Layout title={t.products.title}>
-        <div className="min-h-[70vh] flex flex-col items-center justify-center bg-surface">
-          <span className="text-6xl mb-6 opacity-40">🌿</span>
+        <div className="min-h-[70vh] flex flex-col items-center justify-center bg-[#F6F4EC] dark:bg-[#07100A] px-6">
+          <div className="w-16 h-16 rounded-full bg-[#11693A]/10 text-[#11693A] dark:text-[#34d399] flex items-center justify-center mb-6">
+            <FiArchive className="w-7 h-7" />
+          </div>
           <p className="font-['Outfit'] text-2xl font-bold text-neutral-900 dark:text-white mb-8">{t.common.noData}</p>
           <button
             onClick={() => router.push('/products')}
@@ -126,8 +128,8 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
     : product.category?.name_ar || (product.category as any)?.name) || (isEn ? "Botanical" : "نباتي");
 
   return (
-    <Layout title={`${productName} - Kingdom Spices Herbs`}>
-      
+    <Layout title={`${productName} - Falcon Herbs`}>
+
       {/* ── Modern Breadcrumb Area ── */}
       <Breadcrumb
         title={productName}
@@ -136,14 +138,14 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
       />
 
       {/* ── Product Details Section ── */}
-      <section className="py-20 lg:py-28 bg-[#FBFAF6] dark:bg-[#0c140e]">
+      <section className="py-20 lg:py-28 bg-[#F6F4EC] dark:bg-[#07100A]">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
-            
+
             {/* Left Image Section */}
             <div className="lg:col-span-6">
-              <div className="rounded-3xl overflow-hidden shadow-2xl bg-white dark:bg-[#152317] border border-neutral-200 dark:border-white/5 relative">
+              <div className="rounded-3xl overflow-hidden shadow-2xl bg-white dark:bg-[#0F1C14] border border-neutral-200 dark:border-white/5 relative">
                 <img
                   src={selectedImage ? getAssetUrl(selectedImage) : '/assets/images/about-herbs.jpg'}
                   alt={productName}
@@ -159,9 +161,8 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                 <div className="flex gap-4 mt-4 overflow-x-auto pb-2">
                   <button
                     onClick={() => setSelectedImage(product.image)}
-                    className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all ${
-                      selectedImage === product.image ? 'border-[#1F9D2F] scale-105' : 'border-transparent opacity-70'
-                    }`}
+                    className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all ${selectedImage === product.image ? 'border-[#11693A] scale-105' : 'border-transparent opacity-70'
+                      }`}
                   >
                     <img src={getAssetUrl(product.image || '')} alt="Main" className="w-full h-full object-cover" />
                   </button>
@@ -169,9 +170,8 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                     <button
                       key={idx}
                       onClick={() => setSelectedImage(img)}
-                      className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all ${
-                        selectedImage === img ? 'border-[#1F9D2F] scale-105' : 'border-transparent opacity-70'
-                      }`}
+                      className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all ${selectedImage === img ? 'border-[#11693A] scale-105' : 'border-transparent opacity-70'
+                        }`}
                     >
                       <img src={getAssetUrl(img)} alt={`Gallery ${idx}`} className="w-full h-full object-cover" />
                     </button>
@@ -182,10 +182,10 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
 
             {/* Right Information Section */}
             <div className="lg:col-span-6">
-              <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#142316] shadow-xl border border-neutral-100 dark:border-white/5">
-                
+              <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0F1C14] shadow-xl border border-neutral-100 dark:border-white/5">
+
                 {/* Category Pill */}
-                <span className="inline-block px-4 py-1.5 rounded-full bg-[#1F9D2F]/15 text-[#1F9D2F] text-xs font-bold uppercase tracking-widest mb-4 font-['Plus_Jakarta_Sans']">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-[#11693A]/15 text-[#11693A] text-xs font-bold uppercase tracking-widest mb-4 font-['Plus_Jakarta_Sans']">
                   {categoryName}
                 </span>
 
@@ -203,7 +203,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                 <div className="space-y-3 py-6 border-y border-neutral-100 dark:border-white/10 text-sm sm:text-base mb-8 font-['Plus_Jakarta_Sans']">
                   <p>
                     <strong className="text-neutral-900 dark:text-white">{isEn ? "Category:" : "التصنيف:"}</strong>{' '}
-                    <span className="text-[#1F9D2F] font-semibold">{categoryName}</span>
+                    <span className="text-[#11693A] font-semibold">{categoryName}</span>
                   </p>
                   <p>
                     <strong className="text-neutral-900 dark:text-white">{isEn ? "Supply Grade:" : "درجة التوريد:"}</strong>{' '}
@@ -214,7 +214,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                 {/* Actions: Modern Pill Buttons */}
                 <div className="flex flex-wrap items-center gap-4">
                   <a
-                    href={`https://wa.me/201021500622?text=Hello,%20I%20am%20interested%20in%20ordering%20${encodeURIComponent(productName)}%20from%20Kingdom%20Spices%20Herbs.`}
+                    href={`https://wa.me/201021500622?text=Hello,%20I%20am%20interested%20in%20ordering%20${encodeURIComponent(productName)}%20from%20Falcon%20Herbs.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#25D366] hover:bg-[#1ebd5a] text-white font-['Plus_Jakarta_Sans'] font-bold rounded-full shadow-[0_8px_20px_-6px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 text-sm"
@@ -232,7 +232,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                   </button>
 
                   {copied && (
-                    <span className="text-[#1F9D2F] font-bold text-xs sm:text-sm block w-full mt-2 font-['Plus_Jakarta_Sans']">
+                    <span className="text-[#11693A] font-bold text-xs sm:text-sm block w-full mt-2 font-['Plus_Jakarta_Sans']">
                       {isEn ? "✓ Product link copied to clipboard!" : "✓ تم نسخ رابط المنتج إلى الحافظة!"}
                     </span>
                   )}
@@ -244,7 +244,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
           </div>
 
           {/* Specifications Table */}
-          <div className="rounded-3xl bg-white dark:bg-[#142316] p-8 sm:p-12 shadow-xl border border-neutral-100 dark:border-white/5 mb-24">
+          <div className="rounded-3xl bg-white dark:bg-[#0F1C14] p-8 sm:p-12 shadow-xl border border-neutral-100 dark:border-white/5 mb-24">
             <h2 className="font-['Outfit'] text-[26px] sm:text-[30px] font-bold text-neutral-900 dark:text-white mb-8 border-b border-neutral-100 dark:border-white/10 pb-4">
               {isEn ? "Technical Specifications" : "المواصفات الفنية للتصدير"}
             </h2>
@@ -255,9 +255,9 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                 if (!value) return null;
                 const Icon = specIcons[field.key] || FiCheck;
                 return (
-                  <div key={field.key} className="flex items-center justify-between p-4.5 rounded-2xl bg-[#FBFAF6] dark:bg-[#0c140e] border border-neutral-100 dark:border-white/5 font-['Plus_Jakarta_Sans']">
+                  <div key={field.key} className="flex items-center justify-between p-4.5 rounded-2xl bg-[#F6F4EC] dark:bg-[#07100A] border border-neutral-100 dark:border-white/5 font-['Plus_Jakarta_Sans']">
                     <span className="flex items-center gap-2.5 font-bold text-neutral-900 dark:text-white text-sm">
-                      <Icon className="text-[#1F9D2F] text-base" />
+                      <Icon className="text-[#11693A] text-base" />
                       {field.label}
                     </span>
                     <span className="text-neutral-600 dark:text-neutral-300 font-medium text-sm">
@@ -273,8 +273,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
           {suggestedProducts.length > 0 && (
             <div>
               <div className="text-center max-w-xl mx-auto mb-14">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F9D2F]/10 text-[#1F9D2F] font-bold text-xs uppercase tracking-widest mb-3">
-                  <span>🌿</span>
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#11693A]/10 text-[#11693A] font-bold text-xs uppercase tracking-widest mb-3">
                   <span>{isEn ? "Explore More" : "منتجات أخرى"}</span>
                 </span>
                 <h2 className="font-['Outfit'] text-[32px] sm:text-[42px] font-extrabold text-neutral-900 dark:text-white tracking-tight">
@@ -332,7 +331,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       if (Array.isArray(all)) {
         suggestedProducts = all.filter((p: any) => p._id !== id && p.id !== id).slice(0, 3);
       }
-    } catch {}
+    } catch { }
 
     return {
       props: {

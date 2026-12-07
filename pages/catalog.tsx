@@ -57,7 +57,7 @@ export default function CatalogPage() {
     apiCatalogs && apiCatalogs.length > 0 ? apiCatalogs : defaultCatalogs;
 
   return (
-    <Layout title={isEn ? 'Product Catalog - Kingdom of Spices & Herbs' : 'كتالوج المنتجات - مملكة التوابل والأعشاب'}>
+    <Layout title={isEn ? 'Product Catalog - Falcon Herbs' : 'كتالوج المنتجات - فالكون هيربس'}>
       {/* ── BREADCRUMB ── */}
       <Breadcrumb
         title={isEn ? 'Product Catalog' : 'كتالوج المنتجات'}
@@ -68,7 +68,7 @@ export default function CatalogPage() {
       />
 
       {/* ── CATALOG SECTION ── */}
-      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#121c14] transition-colors duration-300">
+      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#09130b] transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-[#1F9D2F] font-bold text-sm tracking-wider uppercase mb-2 inline-block">
@@ -90,7 +90,7 @@ export default function CatalogPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-white dark:bg-[#1a291d] h-[450px] animate-pulse border border-neutral-100" />
+                <div key={i} className="bg-white dark:bg-[#132216] h-[450px] animate-pulse border border-neutral-100" />
               ))}
             </div>
           ) : (
@@ -106,7 +106,7 @@ export default function CatalogPage() {
                 return (
                   <div
                     key={catalog.id || index}
-                    className="bg-white dark:bg-[#1a291d] shadow-sm hover:shadow-2xl transition-all duration-500 border border-neutral-100 dark:border-neutral-800 flex flex-col group overflow-hidden"
+                    className="bg-white dark:bg-[#132216] shadow-sm hover:shadow-2xl transition-all duration-500 border border-neutral-100 dark:border-neutral-800 flex flex-col group overflow-hidden"
                   >
                     {/* Catalog Image */}
                     <div className="h-64 relative overflow-hidden bg-neutral-100 dark:bg-neutral-800">

@@ -68,15 +68,21 @@ module.exports = {
       },
 
       borderRadius: {
-        "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+        "full": "9999px"
       },
       spacing: {
         "gutter-tablet": "1.25rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "margin-tablet": "2rem", "gutter": "1.5rem", "margin-mobile": "1.25rem", "space-xl": "2.5rem", "space-md": "1rem", "space-xs": "0.25rem", "margin": "4rem", "space-sm": "0.5rem"
       },
       fontFamily: {
-        "sans": ["Poppins", "Cairo", "sans-serif"],
-        "display": ["Nunito", "sans-serif"],
-        "body-lg": ["Poppins", "Cairo", "sans-serif"], "headline-md": ["Nunito", "sans-serif"], "headline-lg": ["Nunito", "sans-serif"], "headline-sm": ["Nunito", "sans-serif"], "body-sm": ["Poppins", "Cairo", "sans-serif"], "label-lg": ["Poppins", "Cairo", "sans-serif"], "headline-lg-mobile": ["Nunito", "sans-serif"], "label-sm": ["Poppins", "Cairo", "sans-serif"], "label-md": ["Poppins", "Cairo", "sans-serif"], "body-md": ["Poppins", "Cairo", "sans-serif"], "display-lg-mobile": ["Nunito", "sans-serif"], "display-lg": ["Nunito", "sans-serif"]
+        "sans": ["Plus Jakarta Sans", "Cairo", "sans-serif"],
+        "display": ["Outfit", "Cairo", "sans-serif"],
+        "serif-editorial": ["Fraunces", "Georgia", "serif"],
+        "body-lg": ["Plus Jakarta Sans", "Cairo", "sans-serif"], "headline-md": ["Outfit", "Cairo", "sans-serif"], "headline-lg": ["Outfit", "Cairo", "sans-serif"], "headline-sm": ["Outfit", "Cairo", "sans-serif"], "body-sm": ["Plus Jakarta Sans", "Cairo", "sans-serif"], "label-lg": ["Plus Jakarta Sans", "Cairo", "sans-serif"], "headline-lg-mobile": ["Outfit", "Cairo", "sans-serif"], "label-sm": ["Plus Jakarta Sans", "Cairo", "sans-serif"], "label-md": ["Plus Jakarta Sans", "Cairo", "sans-serif"], "body-md": ["Plus Jakarta Sans", "Cairo", "sans-serif"], "display-lg-mobile": ["Fraunces", "Cairo", "serif"], "display-lg": ["Fraunces", "Cairo", "serif"]
       },
       fontSize: {
         "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }],

@@ -2,7 +2,7 @@ import { FC } from 'react';
 import Link from 'next/link';
 import { getAssetUrl } from '@/lib/api';
 import { useAppStore } from '@/store';
-import { FiArrowRight, FiEye } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheckCircle } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 
 interface ProductCardProps {
@@ -28,85 +28,75 @@ const ProductCard: FC<ProductCardProps> = ({
   const imageSrc = image ? getAssetUrl(image) : '/assets/images/about-herbs.jpg';
 
   return (
-    <div className="group relative w-full h-full pb-8">
-      <div className="relative overflow-hidden rounded-3xl shadow-md transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-1.5 bg-white dark:bg-[#121e15] border border-neutral-100 dark:border-white/5">
-        
-        {/* Thumbnail Section */}
-        <div className="relative h-[330px] sm:h-[370px] w-full overflow-hidden bg-neutral-100 dark:bg-black/30">
-          <img
-            src={imageSrc}
-            alt={name}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = '/assets/images/about-herbs.jpg';
-            }}
-          />
+    <div className="group relative flex flex-col h-full rounded-3xl overflow-hidden bg-white dark:bg-[#132216] border border-[#1F9D2F]/15 dark:border-white/10 shadow-[0_8px_30px_rgba(31,157,47,0.06)] hover:shadow-[0_22px_48px_rgba(31,157,47,0.16)] dark:hover:shadow-[0_22px_48px_rgba(0,0,0,0.6)] hover:-translate-y-1.5 transition-all duration-500">
+      {/* Specimen Photography Header */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f2f5ee] dark:bg-black/40">
+        <img
+          src={imageSrc}
+          alt={name}
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = '/assets/images/about-herbs.jpg';
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08240c]/70 via-transparent to-black/15 opacity-75 group-hover:opacity-90 transition-opacity duration-500" />
 
-          {/* Floating Category Badge */}
-          <div className="absolute top-4 left-4 z-20">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold text-white bg-black/45 backdrop-blur-md border border-white/20 font-['Plus_Jakarta_Sans'] shadow-sm">
-              {category}
-            </span>
-          </div>
-
-          {/* Floating WhatsApp Quick Action */}
-          <div className="absolute top-4 right-4 z-20">
-            <a
-              href={`https://wa.me/201021500622?text=${encodeURIComponent(
-                `Hello, I would like to inquire about ${name}`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Inquire via WhatsApp"
-              className="w-9 h-9 rounded-full bg-white/80 hover:bg-[#25D366] text-[#25D366] hover:text-white backdrop-blur-md flex items-center justify-center text-sm shadow-md transition-all hover:scale-110"
-            >
-              <FaWhatsapp />
-            </a>
-          </div>
-
-          {/* Green hover gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#023307]/80 via-[#1F9D2F]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
-            {/* Centered modern Eye / Detail icon button */}
-            <Link
-              href={`/products/${id}`}
-              className="w-14 h-14 rounded-2xl bg-white/90 hover:bg-white text-[#1F9D2F] flex items-center justify-center shadow-2xl transition-all duration-300 transform scale-75 group-hover:scale-100 hover:rotate-6"
-              title={name}
-            >
-              <FiEye className="text-2xl" />
-            </Link>
-          </div>
-
-          {/* Featured badge */}
+        {/* Category Pill & Featured Badge */}
+        <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-white bg-[#1F9D2F]/90 backdrop-blur-md border border-white/20">
+            {category}
+          </span>
           {isFeatured && (
-            <span className="absolute bottom-16 left-4 z-20 text-[10px] px-3 py-1 rounded-full bg-[#1F9D2F] text-white uppercase font-bold tracking-widest shadow-md">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-[#f5ba41] text-[#111e10] shadow-sm">
               {isEn ? 'Featured' : 'مميز'}
             </span>
           )}
         </div>
 
-        {/* Floating Content Box with Glassmorphism */}
-        <div className="relative -mt-14 mx-4 p-5 rounded-2xl bg-white/95 dark:bg-[#152317]/95 backdrop-blur-xl shadow-xl border border-neutral-100 dark:border-white/10 transition-all duration-500 group-hover:border-[#1F9D2F]/40 z-20">
-          <h3 className="font-['Outfit'] text-[20px] font-bold text-neutral-900 dark:text-white mb-1.5 line-clamp-1 transition-colors group-hover:text-[#1F9D2F]">
-            <Link href={`/products/${id}`}>
-              {name}
-            </Link>
-          </h3>
-          <p className="font-['Plus_Jakarta_Sans'] text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mb-3">
-            {description ? description : `${category} • 100% Organic Egyptian Export Grade`}
-          </p>
+        {/* Bottom Origin & Quick WhatsApp */}
+        <div className="absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between text-white">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white tracking-wide">
+            <FiCheckCircle className="w-3.5 h-3.5 text-[#f5ba41]" />
+            {isEn ? 'Egypt Export Grade' : 'درجة تصدير مصرية'}
+          </span>
 
-          <div className="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-            <Link
-              href={`/products/${id}`}
-              className="text-xs font-bold text-[#1F9D2F] hover:text-[#15803d] flex items-center gap-1.5 uppercase tracking-wider group/link"
-            >
-              <span>{isEn ? 'View Product' : 'عرض التفاصيل'}</span>
-              <FiArrowRight className="text-xs group-hover/link:translate-x-1 rtl:group-hover/link:-translate-x-1 transition-transform" />
-            </Link>
-            <span className="w-2 h-2 rounded-full bg-[#1F9D2F] opacity-75" />
-          </div>
+          <a
+            href={`https://wa.me/201021500622?text=${encodeURIComponent(
+              `Hello Falcon Herbs, I would like to inquire about ${name}`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Inquire via WhatsApp"
+            className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#1F9D2F] text-[#1F9D2F] hover:text-white flex items-center justify-center text-sm shadow-md transition-all hover:scale-110"
+          >
+            <FaWhatsapp />
+          </a>
         </div>
+      </div>
 
+      {/* Specimen Card Body */}
+      <div className="flex flex-col flex-grow p-6">
+        <h3 className="font-['Outfit'] text-xl font-extrabold text-[#111e10] dark:text-white mb-2 line-clamp-1 group-hover:text-[#1F9D2F] dark:group-hover:text-[#4ade80] transition-colors">
+          <Link href={`/products/${id}`}>{name}</Link>
+        </h3>
+        <p className="font-['Plus_Jakarta_Sans'] text-xs sm:text-sm text-[#526256] dark:text-neutral-400 line-clamp-2 mb-5 leading-relaxed flex-grow">
+          {description
+            ? description
+            : `${category} • ${isEn ? 'ISO 22000 & Organic Certified Harvest' : 'محصول عضوي معتمد بشهادات دولية'}`}
+        </p>
+
+        <div className="pt-4 border-t border-[#1F9D2F]/15 dark:border-white/10 flex items-center justify-between">
+          <Link
+            href={`/products/${id}`}
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#1F9D2F] dark:text-[#4ade80] uppercase tracking-wider group/link"
+          >
+            <span>{isEn ? 'View Specifications' : 'مواصفات المنتج'}</span>
+            <FiArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+          </Link>
+          <span className="px-2.5 py-0.5 rounded-full bg-[#f5ba41]/20 text-[#b87d14] dark:text-[#f5ba41] text-[10px] font-extrabold">
+            {isEn ? 'FCL / LCL' : 'حاويات'}
+          </span>
+        </div>
       </div>
     </div>
   );

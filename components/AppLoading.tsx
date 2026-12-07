@@ -13,7 +13,7 @@ export default function AppLoading({ show }: AppLoadingProps) {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#071309]/95 dark:bg-[#030904]/98 backdrop-blur-2xl text-white select-none overflow-hidden"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#06130B]/95 dark:bg-[#040B07]/98 backdrop-blur-2xl text-white select-none overflow-hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{
@@ -60,26 +60,14 @@ export default function AppLoading({ show }: AppLoadingProps) {
                 transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }}
               />
 
-              {/* Center Frosted Glass Capsule with Brand Logo */}
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#0b1b0e]/90 backdrop-blur-xl border border-white/15 shadow-[0_0_30px_rgba(31,157,47,0.35)] flex items-center justify-center p-3">
+              {/* Center Frosted Glass Capsule with Falcon Herbs Logo */}
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-[0_0_32px_rgba(31,157,47,0.45)] flex items-center justify-center p-2 ring-2 ring-[#6EC078]/50">
                 <motion.img
-                  src="/assets/images/logo.png"
-                  alt="Kingdom Spices & Herbs"
-                  className="w-full h-full object-contain filter brightness-110 drop-shadow-[0_2px_10px_rgba(31,157,47,0.5)]"
-                  animate={{ scale: [0.94, 1.03, 0.94] }}
+                  src="/assets/images/falcon-herbs-logo.jpg"
+                  alt="Falcon Herbs"
+                  className="w-full h-full object-contain rounded-full"
+                  animate={{ scale: [0.95, 1.03, 0.95] }}
                   transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                  onError={(e) => {
-                    // Fallback botanical SVG icon if image is missing
-                    const target = e.target as HTMLElement;
-                    target.style.display = 'none';
-                    if (target.parentElement) {
-                      target.parentElement.innerHTML = `
-                        <svg class="w-10 h-10 text-[#6EC078]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                      `;
-                    }
-                  }}
                 />
               </div>
 
@@ -96,7 +84,7 @@ export default function AppLoading({ show }: AppLoadingProps) {
             {/* Brand Typography */}
             <div className="flex flex-col items-center gap-1.5 text-center">
               <h2 className="text-xl sm:text-2xl font-black tracking-tight font-['Outfit','Cairo',sans-serif] bg-gradient-to-r from-white via-[#e8f5e9] to-[#6EC078] bg-clip-text text-transparent">
-                {isEn ? 'Kingdom Spices & Herbs' : 'كينجدوم سبايسز هيربس'}
+                {isEn ? 'Falcon Herbs Egypt' : 'فالكون هيربس مصر'}
               </h2>
               <p className="text-[11px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-emerald-400/80 font-['Plus_Jakarta_Sans',sans-serif]">
                 {isEn ? 'Pure Organic Botanicals • Global Export' : 'أعشاب وتوابل عضوية فاخرة • جودة التصدير'}

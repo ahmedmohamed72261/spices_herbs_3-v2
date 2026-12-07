@@ -19,10 +19,10 @@ export default function ContactPage() {
   const isEn = language === 'en';
 
   const [contactInfo, setContactInfo] = useState<ContactInfoData>({
-    address: '1250 Industrial Park Drive, Portland, OR 97230',
-    email: 'info@kingdomspicesherbs.com',
-    phone: '+1 (503) 555-7890',
-    workingHours: 'Mon - Fri (8:00am - 6:00pm)',
+    address: '10th of Ramadan & Fayoum Export Hub, Egypt',
+    email: 'export@falconherbs.com',
+    phone: '+20 102 150 0622',
+    workingHours: 'Sun - Fri (8:00am - 6:00pm)',
   });
 
   const [formData, setFormData] = useState({
@@ -97,7 +97,7 @@ export default function ContactPage() {
   };
 
   return (
-    <Layout title={isEn ? 'Contact Us - Kingdom of Spices & Herbs' : 'تواصل معنا - مملكة التوابل والأعشاب'}>
+    <Layout title={isEn ? 'Contact Us - Falcon Herbs Egypt' : 'تواصل معنا - فالكون هيربس مصر'}>
       {/* ── BREADCRUMB ── */}
       <Breadcrumb
         title={isEn ? 'Contact' : 'تواصل معنا'}
@@ -108,13 +108,12 @@ export default function ContactPage() {
       />
 
       {/* ── CONTACT SECTION ── */}
-      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#0c140e] transition-colors duration-300">
+      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#09130b] transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Main Title */}
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F9D2F]/10 text-[#1F9D2F] font-bold text-xs uppercase tracking-widest mb-3">
-              <span>📩</span>
               <span>{isEn ? 'Direct Communication' : 'تواصل مباشر'}</span>
             </span>
             <h1 className="font-['Outfit'] text-3xl md:text-5xl font-extrabold text-neutral-900 dark:text-white">
@@ -123,10 +122,10 @@ export default function ContactPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            
+
             {/* Left: Contact Info Box */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white dark:bg-[#142316] p-8 md:p-10 shadow-xl border border-neutral-100 dark:border-white/5">
+              <div className="rounded-3xl bg-white dark:bg-[#132216] p-8 md:p-10 shadow-xl border border-neutral-100 dark:border-white/5">
                 <h4 className="font-['Outfit'] text-2xl font-bold text-[#1F9D2F] mb-8">
                   {isEn ? 'Contact Information' : 'معلومات التواصل'}
                 </h4>
@@ -207,7 +206,7 @@ export default function ContactPage() {
 
             {/* Right: Make an Appointment Form */}
             <div className="lg:col-span-7">
-              <div className="rounded-3xl bg-white dark:bg-[#142316] p-8 md:p-12 shadow-xl border border-neutral-100 dark:border-white/5">
+              <div className="rounded-3xl bg-white dark:bg-[#132216] p-8 md:p-12 shadow-xl border border-neutral-100 dark:border-white/5">
                 <p className="font-['Outfit'] text-2xl font-bold text-neutral-900 dark:text-white mb-8">
                   {isEn ? 'Make an Appointment or Inquiry' : 'احجز موعداً أو راسلنا'}
                 </p>

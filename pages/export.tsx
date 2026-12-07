@@ -89,7 +89,7 @@ export default function ExportPage() {
       ];
 
   return (
-    <Layout title={isEn ? 'Export & Logistics - Kingdom of Spices & Herbs' : 'التصدير والخدمات اللوجستية - مملكة التوابل والأعشاب'}>
+    <Layout title={isEn ? 'Export & Logistics - Falcon Herbs Egypt' : 'التصدير والخدمات اللوجستية - فالكون هيربس مصر'}>
       {/* ── BREADCRUMB ── */}
       <Breadcrumb
         title={isEn ? 'Export & Logistics' : 'التصدير والخدمات اللوجستية'}
@@ -100,7 +100,7 @@ export default function ExportPage() {
       />
 
       {/* ── EXPORT PROCESS (Gardenic 6-box grid with stroke numbers) ── */}
-      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#121c14] transition-colors duration-300">
+      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#09130b] transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-[#1F9D2F] font-bold text-sm tracking-wider uppercase mb-2 inline-block">
@@ -123,7 +123,7 @@ export default function ExportPage() {
             {steps.map((step) => (
               <div
                 key={step.num}
-                className="bg-white dark:bg-[#1a291d] p-8 md:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 border border-neutral-100 dark:border-neutral-800 relative group overflow-hidden"
+                className="bg-white dark:bg-[#132216] p-8 md:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 border border-neutral-100 dark:border-neutral-800 relative group overflow-hidden"
               >
                 {/* Top row: Icon and stroke number */}
                 <div className="flex items-center justify-between mb-8">
@@ -154,7 +154,7 @@ export default function ExportPage() {
       </section>
 
       {/* ── CAPABILITIES & LAB BANNER ── */}
-      <section className="py-20 md:py-28 bg-white dark:bg-[#152317] border-t border-neutral-200/60 dark:border-neutral-800 transition-colors duration-300">
+      <section className="py-20 md:py-28 bg-white dark:bg-[#132216] border-t border-neutral-200/60 dark:border-neutral-800 transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left: Image with badge */}
@@ -223,7 +223,7 @@ export default function ExportPage() {
 
       {/* ── EXPORT DESTINATIONS (If Available) ── */}
       {exportCountries && exportCountries.length > 0 && (
-        <section className="py-20 bg-[#FBFAF6] dark:bg-[#121c14] border-t border-neutral-200/60 dark:border-neutral-800">
+        <section className="py-20 bg-[#FBFAF6] dark:bg-[#09130b] border-t border-neutral-200/60 dark:border-neutral-800">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span className="text-[#1F9D2F] font-bold text-sm tracking-wider uppercase mb-2 inline-block">
               {isEn ? 'International Reach' : 'الوجهات الدولية'}
@@ -236,7 +236,7 @@ export default function ExportPage() {
               {exportCountries.map((c: any) => (
                 <div
                   key={c._id || c.id}
-                  className="bg-white dark:bg-[#1a291d] px-6 py-4 shadow-sm border border-neutral-100 dark:border-neutral-800 flex items-center gap-3"
+                  className="bg-white dark:bg-[#132216] px-6 py-4 shadow-sm border border-neutral-100 dark:border-neutral-800 flex items-center gap-3"
                 >
                   {c.flag && (
                     <img

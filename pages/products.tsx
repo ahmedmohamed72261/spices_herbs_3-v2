@@ -171,7 +171,7 @@ const Products = () => {
   });
 
   return (
-    <Layout title={isEn ? "Products - Kingdom Spices Herbs" : "المنتجات - كينجدوم سبايسز هيربس"}>
+    <Layout title={isEn ? "Products - Falcon Herbs" : "المنتجات - فالكون هيربس"}>
       
       {/* ── Modern Breadcrumb Area ── */}
       <Breadcrumb
@@ -180,7 +180,7 @@ const Products = () => {
       />
 
       {/* ── Products & Categories Section ── */}
-      <section className="py-20 lg:py-28 bg-[#FBFAF6] dark:bg-[#0c140e] min-h-[70vh]">
+      <section className="py-20 lg:py-28 bg-[#FBFAF6] dark:bg-[#09130b] min-h-[70vh]">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
           
           {/* Top Controls: Search & Category Pills */}
@@ -193,7 +193,7 @@ const Products = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isEn ? "Search herbs, seeds, spices..." : "ابحث عن الأعشاب والبذور..."}
-                className="w-full h-12 pl-12 pr-4 rtl:pr-12 rtl:pl-4 rounded-full bg-white dark:bg-[#152317] border border-neutral-200 dark:border-white/10 text-sm font-['Plus_Jakarta_Sans'] shadow-sm focus:outline-none focus:border-[#1F9D2F] transition-colors"
+                className="w-full h-12 pl-12 pr-4 rtl:pr-12 rtl:pl-4 rounded-full bg-white dark:bg-[#132216] border border-neutral-200 dark:border-white/10 text-sm font-['Plus_Jakarta_Sans'] shadow-sm focus:outline-none focus:border-[#1F9D2F] transition-colors"
               />
               <FiSearch className="absolute left-4 rtl:left-auto rtl:right-4 top-1/2 -translate-y-1/2 text-neutral-400 text-lg" />
             </div>
@@ -205,7 +205,7 @@ const Products = () => {
                 className={`px-6 py-2.5 rounded-full font-['Plus_Jakarta_Sans'] text-xs sm:text-sm font-bold transition-all duration-300 shadow-sm ${
                   !selectedCategory
                     ? "bg-[#1F9D2F] text-white shadow-md shadow-[#1F9D2F]/30 scale-105"
-                    : "bg-white dark:bg-[#152317] border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300 hover:border-[#1F9D2F] hover:text-[#1F9D2F]"
+                    : "bg-white dark:bg-[#132216] border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300 hover:border-[#1F9D2F] hover:text-[#1F9D2F]"
                 }`}
               >
                 {isEn ? "All Products" : "جميع المنتجات"}
@@ -220,7 +220,7 @@ const Products = () => {
                     className={`px-6 py-2.5 rounded-full font-['Plus_Jakarta_Sans'] text-xs sm:text-sm font-bold transition-all duration-300 shadow-sm ${
                       isActive
                         ? "bg-[#1F9D2F] text-white shadow-md shadow-[#1F9D2F]/30 scale-105"
-                        : "bg-white dark:bg-[#152317] border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300 hover:border-[#1F9D2F] hover:text-[#1F9D2F]"
+                        : "bg-white dark:bg-[#132216] border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300 hover:border-[#1F9D2F] hover:text-[#1F9D2F]"
                     }`}
                   >
                     {isEn ? cat.name_en : cat.name_ar}
@@ -248,7 +248,7 @@ const Products = () => {
               ))}
             </div>
           ) : error && filteredProducts.length === 0 ? (
-            <div className="rounded-3xl bg-white dark:bg-[#152317] border border-neutral-200 dark:border-white/10 max-w-md mx-auto text-center p-12 shadow-xl">
+            <div className="rounded-3xl bg-white dark:bg-[#132216] border border-neutral-200 dark:border-white/10 max-w-md mx-auto text-center p-12 shadow-xl">
               <FiPackage className="w-12 h-12 mx-auto text-[#1F9D2F] mb-4" />
               <h3 className="text-xl font-bold mb-2 font-['Outfit']">{t.common.error}</h3>
               <p className="text-sm text-neutral-500 mb-6">{isEn ? "Unable to load products." : "تعذر تحميل المنتجات."}</p>
@@ -260,7 +260,7 @@ const Products = () => {
               </button>
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="rounded-3xl bg-white dark:bg-[#152317] border border-neutral-200 dark:border-white/10 max-w-md mx-auto text-center p-12 shadow-xl">
+            <div className="rounded-3xl bg-white dark:bg-[#132216] border border-neutral-200 dark:border-white/10 max-w-md mx-auto text-center p-12 shadow-xl">
               <FiPackage className="w-12 h-12 mx-auto text-[#1F9D2F] mb-4" />
               <h3 className="text-xl font-bold mb-2 font-['Outfit']">{t.common.noData}</h3>
               <p className="text-sm text-neutral-500">{isEn ? "No products matching your search." : "لا توجد منتجات مطابقة لبحثك."}</p>

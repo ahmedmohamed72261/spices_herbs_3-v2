@@ -6,7 +6,7 @@ import { translations } from '@/lib/translations';
 import { getAssetUrl } from '@/lib/api';
 import { FiCheckCircle, FiMaximize2, FiX, FiShield, FiDownload } from 'react-icons/fi';
 import { useApi } from '@/hooks/useApi';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 
 const Certificates = () => {
   const { language } = useAppStore();
@@ -89,8 +89,8 @@ const Certificates = () => {
   })) : defaultCertificates;
 
   return (
-    <Layout title={isEn ? "Certificates - Kingdom Spices Herbs" : "الشهادات - كينجدوم سبايسز هيربس"}>
-      
+    <Layout title={isEn ? "Certificates - Falcon Herbs" : "الشهادات - فالكون هيربس"}>
+
       {/* ── Modern Breadcrumb Area ── */}
       <Breadcrumb
         title={isEn ? "Certificates" : "الشهادات"}
@@ -98,9 +98,9 @@ const Certificates = () => {
       />
 
       {/* ── Certificates Portfolio Grid ── */}
-      <section className="py-20 lg:py-28 bg-[#FBFAF6] dark:bg-[#0c140e] min-h-[70vh]">
+      <section className="py-20 lg:py-28 bg-[#FBFAF6] dark:bg-[#09130b] min-h-[70vh]">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F9D2F]/10 text-[#1F9D2F] font-bold text-xs uppercase tracking-widest mb-3">
               <span>🏆</span>
@@ -119,10 +119,10 @@ const Certificates = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {displayCertificates.map((cert) => (
               <div key={cert.id} className="group relative">
-                
+
                 {/* Modern Certificate Card */}
-                <div className="rounded-3xl overflow-hidden bg-white dark:bg-[#142316] shadow-md border border-neutral-100 dark:border-white/5 modern-card">
-                  
+                <div className="rounded-3xl overflow-hidden bg-white dark:bg-[#132216] shadow-md border border-neutral-100 dark:border-white/5 modern-card">
+
                   {/* Thumbnail Image */}
                   <div className="relative h-[290px] w-full overflow-hidden bg-neutral-100 dark:bg-black/30">
                     <img
@@ -135,7 +135,7 @@ const Certificates = () => {
                     />
 
                     {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#023307]/80 via-[#1F9D2F]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#08240c]/80 via-[#1F9D2F]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
                       <button
                         onClick={() => setSelectedCert(cert)}
                         className="w-14 h-14 rounded-2xl bg-white/90 hover:bg-white text-[#1F9D2F] flex items-center justify-center shadow-2xl transition-all duration-300 transform scale-75 group-hover:scale-100"
@@ -167,7 +167,7 @@ const Certificates = () => {
                     <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
                       <button
                         onClick={() => setSelectedCert(cert)}
-                        className="text-xs font-bold text-[#1F9D2F] hover:text-[#15803d] uppercase tracking-wider flex items-center gap-1.5"
+                        className="text-xs font-bold text-[#1F9D2F] hover:text-[#0f5c1b] uppercase tracking-wider flex items-center gap-1.5"
                       >
                         <span>{isEn ? "View Document" : "عرض الوثيقة"}</span>
                         <span>→</span>
@@ -199,7 +199,7 @@ const Certificates = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="relative max-w-2xl w-full bg-white dark:bg-[#121f15] rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 border border-white/10"
+              className="relative max-w-2xl w-full bg-white dark:bg-[#132216] rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 border border-white/10"
               onClick={(e) => e.stopPropagation()}
             >
               <button

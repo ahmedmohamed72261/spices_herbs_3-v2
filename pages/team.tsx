@@ -24,15 +24,15 @@ const defaultTeamMembers: TeamMemberItem[] = [
     name: 'Ruth Kelly',
     position: 'Operation Manager',
     image: '/assets/images/team-thumb1.jpg',
-    email: 'ruth@kingdomspicesherbs.com',
-    phone: '+1 (503) 555-7890',
-    whatsapp: '+15035557890',
+    email: 'ruth@falconherbs.com',
+    phone: '+20 102 150 0620',
+    whatsapp: '+201021500620',
   },
   {
     name: 'Belal Mohamed',
     position: 'Founder & CEO',
     image: '/assets/images/team-thumb2.jpg',
-    email: 'info@kingdomspicesherbs.com',
+    email: 'export@falconherbs.com',
     phone: '+20 102 150 0622',
     whatsapp: '+201021500622',
   },
@@ -40,9 +40,9 @@ const defaultTeamMembers: TeamMemberItem[] = [
     name: 'BM Taleb',
     position: 'Operation Manager',
     image: '/assets/images/team-thumb3.jpg',
-    email: 'taleb@kingdomspicesherbs.com',
-    phone: '+1 (503) 555-7891',
-    whatsapp: '+15035557891',
+    email: 'taleb@falconherbs.com',
+    phone: '+20 102 150 0621',
+    whatsapp: '+201021500621',
   },
 ];
 
@@ -104,7 +104,7 @@ export default function TeamPage() {
           name: isEn ? (m.name_en || m.name) : (m.name_ar || m.name),
           position: isEn ? (m.position_en || m.position) : (m.position_ar || m.position),
           image: (m.image ? getAssetUrl(m.image) : '/assets/images/team-thumb1.jpg') || '/assets/images/team-thumb1.jpg',
-          email: m.email || 'info@kingdomspicesherbs.com',
+          email: m.email || 'export@falconherbs.com',
           phone: m.phone || '+201021500622',
           whatsapp: m.whatsapp || '+201021500622',
         }))
@@ -118,7 +118,7 @@ export default function TeamPage() {
   };
 
   return (
-    <Layout title={isEn ? 'Our Team - Kingdom of Spices & Herbs' : 'فريق العمل - مملكة التوابل والأعشاب'}>
+    <Layout title={isEn ? 'Our Team - Falcon Herbs Egypt' : 'فريق العمل - فالكون هيربس مصر'}>
       {/* ── BREADCRUMB ── */}
       <Breadcrumb
         title={isEn ? 'Our Team' : 'فريق العمل'}
@@ -129,11 +129,10 @@ export default function TeamPage() {
       />
 
       {/* ── TEAM SECTION ── */}
-      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#0c140e] relative transition-colors duration-300">
+      <section className="py-20 md:py-28 bg-[#FBFAF6] dark:bg-[#09130b] relative transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F9D2F]/10 text-[#1F9D2F] font-bold text-xs uppercase tracking-widest mb-3">
-              <span>👥</span>
               <span>{isEn ? 'Dedicated Specialists' : 'فريقنا المتخصص'}</span>
             </span>
             <h1 className="font-['Outfit'] text-3xl md:text-5xl font-extrabold text-neutral-900 dark:text-white leading-tight">
@@ -154,7 +153,7 @@ export default function TeamPage() {
             {displayedMembers.map((member, idx) => (
               <div
                 key={member.id || idx}
-                className="single-team-box rounded-3xl overflow-hidden bg-white dark:bg-[#142316] shadow-md hover:shadow-2xl transition-all duration-500 border border-neutral-100 dark:border-white/5 modern-card group"
+                className="single-team-box rounded-3xl overflow-hidden bg-white dark:bg-[#132216] shadow-md hover:shadow-2xl transition-all duration-500 border border-neutral-100 dark:border-white/5 modern-card group"
               >
                 <div className="team-thumb h-[450px] relative overflow-hidden bg-neutral-100 dark:bg-black/30">
                   <img
@@ -219,7 +218,7 @@ export default function TeamPage() {
                 </div>
 
                 {/* Bottom title bar for static view when not hovered */}
-                <div className="p-6 text-center bg-white dark:bg-[#142316] border-t border-neutral-100 dark:border-neutral-800">
+                <div className="p-6 text-center bg-white dark:bg-[#132216] border-t border-neutral-100 dark:border-neutral-800">
                   <h3 className="font-['Outfit'] text-xl font-bold text-neutral-900 dark:text-white mb-1">
                     {member.name}
                   </h3>
@@ -242,7 +241,6 @@ export default function TeamPage() {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#4ade80] font-bold text-xs uppercase tracking-widest mb-3 backdrop-blur-md">
-              <span>⭐</span>
               <span>{isEn ? 'Client Testimonials' : 'آراء العملاء'}</span>
             </span>
             <h2 className="font-['Outfit'] text-3xl md:text-5xl font-extrabold text-white">
@@ -325,13 +323,13 @@ export default function TeamPage() {
       </section>
 
       {/* ── COUNTER SECTION ── */}
-      <section className="py-20 bg-[#FBFAF6] dark:bg-[#0c140e] border-t border-neutral-200/60 dark:border-neutral-800 transition-colors duration-300">
+      <section className="py-20 bg-[#FBFAF6] dark:bg-[#09130b] border-t border-neutral-200/60 dark:border-neutral-800 transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="text-center p-8 bg-white dark:bg-[#142316] rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-neutral-100 dark:border-white/5 modern-card group"
+                className="text-center p-8 bg-white dark:bg-[#132216] rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-neutral-100 dark:border-white/5 modern-card group"
               >
                 <div className="flex items-center justify-center text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#1F9D2F] mb-3 font-['Outfit']">
                   <span>{stat.num}</span>

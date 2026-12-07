@@ -26,11 +26,12 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#f6f4ee] px-6">
-          <div className="text-center max-w-md">
-            <span className="text-6xl mb-6 block">🌿</span>
-            <h1 className="text-3xl font-bold text-herba-dark mb-4">Something went wrong</h1>
-            <p className="text-gray-500 mb-8 leading-relaxed">
+        <div className="min-h-screen flex items-center justify-center bg-[#F6F4EC] dark:bg-[#07100A] px-6">
+          <div className="text-center max-w-md p-8 rounded-3xl bg-white dark:bg-[#0F1C14] border border-[#11693A]/15 shadow-xl">
+            <h1 className="font-['Outfit'] text-3xl font-bold text-[#09331C] dark:text-white mb-4">
+              Something went wrong
+            </h1>
+            <p className="text-[#526256] dark:text-neutral-400 mb-8 leading-relaxed text-sm">
               An unexpected error occurred. Please try refreshing the page.
             </p>
             <button
@@ -38,7 +39,7 @@ export default class ErrorBoundary extends Component<Props, State> {
                 this.setState({ hasError: false, error: null });
                 window.location.reload();
               }}
-              className="px-6 py-3 bg-herba-green hover:bg-green-700 text-white font-bold rounded-2xl transition-colors"
+              className="px-6 py-3 bg-[#11693A] hover:bg-[#094524] text-white font-bold rounded-full transition-colors text-sm"
             >
               Refresh Page
             </button>

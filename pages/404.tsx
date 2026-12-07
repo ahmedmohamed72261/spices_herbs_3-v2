@@ -18,7 +18,7 @@ export default function Custom404() {
           { label: '404' },
         ]}
       />
-      <div className="py-28 bg-[#FBFAF6] dark:bg-[#121c14] flex flex-col items-center justify-center text-center px-4">
+      <div className="py-28 bg-[#FBFAF6] dark:bg-[#09130b] flex flex-col items-center justify-center text-center px-4">
         <span className="stroke-num text-8xl md:text-9xl font-black mb-4 select-none">
           404
         </span>

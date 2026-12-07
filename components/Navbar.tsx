@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { useAppStore } from "@/store";
 import { translations } from "@/lib/translations";
 import api from "@/lib/api";
@@ -19,6 +19,7 @@ export default function Navbar() {
   const router = useRouter();
   const { language, setLanguage, theme, toggleTheme } = useAppStore();
   const t = translations[language];
+  const isEn = language === "en";
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,13 +27,12 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 24);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Fetch categories for product dropdown
   useEffect(() => {
     (async () => {
       try {
@@ -58,7 +58,7 @@ export default function Navbar() {
                   slugToKey[c.slug] ||
                   (language === "en" ? c.name_en : c.name_ar),
               }))
-              .sort((a: any, b: any) => a.order - b.order),
+              .sort((a: any, b: any) => a.order - b.order)
           );
         }
       } catch {
@@ -68,67 +68,61 @@ export default function Navbar() {
   }, [language, t.nav]);
 
   const navLinks = [
-    { href: "/", label: language === "en" ? "Home" : "الرئيسية" },
-    { href: "/about", label: language === "en" ? "About" : "من نحن" },
+    { href: "/", label: isEn ? "Home" : "الرئيسية" },
+    { href: "/about", label: isEn ? "About" : "من نحن" },
     {
       href: "/products",
-      label: language === "en" ? "Products" : "المنتجات",
+      label: isEn ? "Products" : "المنتجات",
       hasDropdown: true,
     },
-    {
-      href: "/certificates",
-      label: language === "en" ? "Certificates" : "الشهادات",
-    },
-    {
-      href: "/service",
-      label: language === "en" ? "Our Service" : "خدماتنا",
-    },
-    { href: "/team", label: language === "en" ? "Our Team" : "فريقنا" },
-    { href: "/contact", label: language === "en" ? "Contact" : "اتصل بنا" },
+    { href: "/certificates", label: isEn ? "Certificates" : "الشهادات" },
+    { href: "/service", label: isEn ? "Services" : "خدماتنا" },
+    { href: "/team", label: isEn ? "Team" : "فريقنا" },
+    { href: "/contact", label: isEn ? "Contact" : "تواصل معنا" },
   ];
 
-  const isHomePage = router.pathname === "/";
-
   return (
-    <header className="fixed top-0 left-0 right-0 w-full z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4 transition-all duration-300 pointer-events-none">
-      <div className="max-w-[1440px] mx-auto pointer-events-auto">
+    <header className="fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 pointer-events-none px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+      <div className="max-w-[1380px] mx-auto pointer-events-auto">
         <nav
-          className={`w-full transition-all duration-300 rounded-full flex items-center justify-between px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 ${
+          className={`w-full transition-all duration-300 rounded-full flex items-center justify-between px-4 sm:px-6 py-2.5 ${
             isScrolled
-              ? "bg-white/92 dark:bg-[#0c160e]/95 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.12)] border border-neutral-200/80 dark:border-white/10"
-              : isHomePage
-                ? "bg-white/35 dark:bg-[#121c13]/75 backdrop-blur-xl border border-white/60 dark:border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.4)]"
-                : "bg-white/90 dark:bg-[#0c160e]/95 backdrop-blur-xl shadow-lg border border-neutral-200/80 dark:border-white/10"
+              ? "bg-white/95 dark:bg-[#09130b]/95 backdrop-blur-2xl shadow-[0_14px_40px_rgba(0,0,0,0.14)] border border-[#1F9D2F]/20 dark:border-[#f5ba41]/25"
+              : "bg-white/90 dark:bg-[#09130b]/90 backdrop-blur-xl shadow-[0_8px_28px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_32px_rgba(0,0,0,0.45)] border border-white/80 dark:border-white/15"
           }`}
         >
-          {/* ── Brand Text Title Logo (Replaced Raster Image Logo) ── */}
-          <Link href="/" className="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 group">
-            <div className="w-9 sm:w-10 h-9 sm:h-10 rounded-2xl bg-gradient-to-br from-[#10b981]/25 via-[#059669]/30 to-[#047857]/40 border border-[#10b981]/40 shadow-[0_0_20px_rgba(16,185,129,0.35)] flex items-center justify-center text-base sm:text-lg group-hover:scale-105 group-hover:rotate-6 transition-all duration-300 backdrop-blur-md">
-              🌿
+          {/* ── Falcon Herbs Brand Lockup ── */}
+          <Link href="/" className="inline-flex items-center gap-3 shrink-0 group">
+            <div className="bg-white rounded-xl p-1 shadow-sm ring-1 ring-[#1F9D2F]/30 group-hover:ring-[#f5ba41] transition-all duration-300">
+              <img
+                src="/assets/images/falcon-herbs-logo.jpg"
+                alt="Falcon Herbs"
+                className="h-8 sm:h-9 w-auto object-contain rounded-lg"
+              />
             </div>
             <div className="flex flex-col text-left rtl:text-right">
-              <span className="font-['Outfit'] font-black text-lg sm:text-xl lg:text-[22px] tracking-[0.06em] text-neutral-950 dark:text-white uppercase leading-none group-hover:text-emerald-600 dark:group-hover:text-[#34d399] transition-colors flex items-center gap-1">
-                <span>{language === "en" ? "KINGDOM" : "كينجدوم"}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] inline-block shadow-[0_0_8px_#10b981]" />
+              <span className="font-['Outfit'] font-black text-base sm:text-lg tracking-[0.04em] text-[#111e10] dark:text-white uppercase leading-none flex items-center gap-1.5 whitespace-nowrap">
+                <span>{isEn ? "FALCON HERBS" : "فالكون هيربس"}</span>
+                <span className="w-2 h-2 rounded-full bg-[#f5ba41] inline-block shadow-[0_0_8px_#f5ba41]" />
               </span>
-              <span className="font-['Plus_Jakarta_Sans'] font-extrabold text-[8.5px] sm:text-[9.5px] tracking-[0.24em] bg-gradient-to-r from-emerald-600 to-amber-500 dark:from-[#34d399] dark:to-[#facc15] bg-clip-text text-transparent uppercase leading-none mt-1">
-                {language === "en" ? "SPICES & HERBS" : "للأعشاب والتوابل"}
+              <span className="font-['Plus_Jakarta_Sans'] font-extrabold text-[8.5px] sm:text-[9.5px] tracking-[0.22em] text-[#1F9D2F] dark:text-[#4ade80] uppercase leading-none mt-1 whitespace-nowrap">
+                {isEn ? "EGYPT ORGANIC EXPORT" : "تصدير الأعشاب المصرية"}
               </span>
             </div>
           </Link>
 
-          {/* ── Desktop Navigation Links ── */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+          {/* ── Desktop Links ── */}
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navLinks.map((link) => {
               const isActive = router.pathname === link.href;
               return (
                 <div key={link.href} className="relative group py-1">
                   <Link
                     href={link.href}
-                    className={`font-['Plus_Jakarta_Sans'] text-sm font-bold px-3 py-1.5 rounded-full transition-all flex items-center gap-1 relative ${
+                    className={`font-['Plus_Jakarta_Sans'] text-[13.5px] font-bold px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1 whitespace-nowrap ${
                       isActive
-                        ? "bg-[#1b2b1a] dark:bg-[#22c55e] text-white dark:text-neutral-950 shadow-sm"
-                        : "text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white hover:bg-white/40 dark:hover:bg-white/10"
+                        ? "bg-[#1F9D2F] text-white shadow-sm"
+                        : "text-[#111e10] dark:text-neutral-200 hover:text-[#1F9D2F] dark:hover:text-[#f5ba41] hover:bg-[#1F9D2F]/10 dark:hover:bg-white/10"
                     }`}
                   >
                     <span>{link.label}</span>
@@ -136,39 +130,39 @@ export default function Navbar() {
                       <FiChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180 ${
                           isActive
-                            ? "text-white dark:text-neutral-950"
-                            : "text-neutral-700 dark:text-neutral-300"
+                            ? "text-white"
+                            : "text-[#526256] dark:text-neutral-400"
                         }`}
                       />
                     )}
                   </Link>
 
-                  {/* Dropdown for Products */}
+                  {/* Products Dropdown */}
                   {link.hasDropdown && (
-                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 absolute top-full left-0 mt-2 w-64 bg-white/95 dark:bg-[#0f1b11]/98 backdrop-blur-2xl shadow-2xl border border-neutral-200/80 dark:border-emerald-900/60 p-2 z-50 rounded-2xl">
+                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 rtl:left-auto rtl:right-0 mt-2 w-64 bg-white dark:bg-[#0e1a10] backdrop-blur-2xl shadow-2xl border border-[#1F9D2F]/20 dark:border-[#f5ba41]/25 p-2 z-50 rounded-2xl">
                       <Link
                         href="/products"
-                        className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-900 dark:text-white hover:bg-[#1b2b1a] dark:hover:bg-[#22c55e] hover:text-white dark:hover:text-neutral-950 transition-colors"
+                        className="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#111e10] dark:text-white hover:bg-[#1F9D2F] hover:text-white transition-colors"
                       >
-                        {language === "en" ? "All Products" : "جميع المنتجات"}
+                        {isEn ? "All Botanical Products" : "جميع المنتجات النباتية"}
                       </Link>
                       <Link
                         href="/catalog"
-                        className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-[#1b2b1a] dark:hover:bg-[#22c55e] hover:text-white dark:hover:text-neutral-950 transition-colors"
+                        className="block px-4 py-2 rounded-xl text-sm font-semibold text-[#526256] dark:text-neutral-300 hover:bg-[#1F9D2F]/10 dark:hover:bg-white/10 hover:text-[#1F9D2F] dark:hover:text-[#f5ba41] transition-colors"
                       >
-                        {language === "en" ? "Product Catalog" : "كتالوج المنتجات"}
+                        {isEn ? "Download Catalogs" : "كتالوج المنتجات"}
                       </Link>
                       <Link
                         href="/export"
-                        className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-[#1b2b1a] dark:hover:bg-[#22c55e] hover:text-white dark:hover:text-neutral-950 transition-colors border-b border-neutral-100 dark:border-white/10 mb-1"
+                        className="block px-4 py-2 rounded-xl text-sm font-semibold text-[#526256] dark:text-neutral-300 hover:bg-[#1F9D2F]/10 dark:hover:bg-white/10 hover:text-[#1F9D2F] dark:hover:text-[#f5ba41] transition-colors border-b border-neutral-100 dark:border-white/10 mb-1 pb-2.5"
                       >
-                        {language === "en" ? "Export & Logistics" : "التصدير واللوجستيات"}
+                        {isEn ? "Export & Logistics" : "التصدير واللوجستيات"}
                       </Link>
                       {categories.map((cat) => (
                         <Link
                           key={cat.id}
                           href={`/products?category=${cat.id}`}
-                          className="block px-4 py-2 rounded-lg text-sm text-neutral-600 dark:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#1b2b1a] dark:hover:text-[#4ade80] transition-colors"
+                          className="block px-4 py-1.5 rounded-lg text-xs font-medium text-[#526256] dark:text-neutral-300 hover:bg-[#1F9D2F]/10 dark:hover:bg-white/10 hover:text-[#1F9D2F] dark:hover:text-[#4ade80] transition-colors"
                         >
                           {cat.label}
                         </Link>
@@ -180,66 +174,74 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* ── Right Actions: Language Switcher + Theme Toggle + Contact CTA ── */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            {/* Language Switcher */}
+          {/* ── Right Actions ── */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <button
-              onClick={() => setLanguage(language === "en" ? "ar" : "en")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full bg-white/50 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-neutral-950 dark:text-white border border-white/70 dark:border-white/20 shadow-sm transition-all hover:scale-105"
+              onClick={() => setLanguage(isEn ? "ar" : "en")}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full bg-[#FBFAF6] dark:bg-white/10 hover:bg-[#f5ba41]/20 dark:hover:bg-white/20 text-[#111e10] dark:text-white border border-[#1F9D2F]/20 dark:border-white/15 transition-all whitespace-nowrap"
               title="Switch Language"
             >
-              <FiGlobe className="text-xs" />
-              <span>{language === "en" ? "العربية" : "English"}</span>
+              <FiGlobe className="text-xs text-[#1F9D2F] dark:text-[#4ade80]" />
+              <span>{isEn ? "العربية" : "English"}</span>
             </button>
 
-            {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="w-8 h-8 rounded-full flex items-center justify-center bg-white/50 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-neutral-950 dark:text-white border border-white/70 dark:border-white/20 shadow-sm transition-all hover:scale-105"
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-[#FBFAF6] dark:bg-white/10 hover:bg-[#f5ba41]/25 dark:hover:bg-white/20 text-[#111e10] dark:text-white border border-[#1F9D2F]/20 dark:border-white/15 transition-all"
               aria-label="Toggle Theme"
             >
               {theme === "light" ? (
-                <FiMoon className="w-3.5 h-3.5 text-neutral-950" />
+                <FiMoon className="w-3.5 h-3.5 text-[#111e10]" />
               ) : (
-                <FiSun className="w-3.5 h-3.5 text-amber-400" />
+                <FiSun className="w-3.5 h-3.5 text-[#f5ba41]" />
               )}
             </button>
 
-            {/* Contact Pill CTA */}
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-[#1b2b1a] hover:bg-[#111e10] text-white dark:bg-[#22c55e] dark:hover:bg-[#16a34a] dark:text-neutral-950 dark:font-extrabold font-['Plus_Jakarta_Sans'] font-bold text-xs sm:text-sm shadow-[0_8px_20px_rgba(27,43,26,0.35)] dark:shadow-[0_8px_20px_rgba(34,197,94,0.35)] hover:scale-105 active:scale-95 transition-all group ml-1"
+              className="inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full bg-[#111e10] hover:bg-black text-white dark:bg-[#f5ba41] dark:hover:bg-[#fbcc66] dark:text-[#111e10] font-['Plus_Jakarta_Sans'] font-bold text-xs tracking-wide shadow-md hover:scale-[1.03] active:scale-95 transition-all group whitespace-nowrap ml-1 rtl:ml-0 rtl:mr-1"
             >
-              <span>{language === "en" ? "Contact US" : "اتصل بنا"}</span>
-              <span className="w-5 h-5 rounded-full bg-white/20 dark:bg-black/20 flex items-center justify-center text-xs group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform">
-                <FiArrowRight />
+              <span>{isEn ? "Get Export Quote" : "اطلب تسعير تصدير"}</span>
+              <span className="w-6 h-6 rounded-full bg-[#f5ba41] dark:bg-[#111e10] text-[#111e10] dark:text-[#f5ba41] flex items-center justify-center">
+                <FiArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
               </span>
             </Link>
           </div>
 
-          {/* ── Mobile Trigger & Quick Lang ── */}
+          {/* ── Mobile Trigger, Theme & Lang ── */}
           <div className="flex lg:hidden items-center gap-2">
             <button
-              onClick={() => setLanguage(language === "en" ? "ar" : "en")}
-              className="px-2.5 py-1 text-xs font-bold rounded-full bg-white/60 dark:bg-white/10 text-neutral-950 dark:text-white border border-white/80 dark:border-white/20"
+              onClick={toggleTheme}
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-[#FBFAF6] dark:bg-white/10 text-[#111e10] dark:text-white border border-[#1F9D2F]/20 dark:border-white/15"
+              aria-label="Toggle Theme"
             >
-              {language === "en" ? "عربي" : "EN"}
+              {theme === "light" ? (
+                <FiMoon className="w-3.5 h-3.5" />
+              ) : (
+                <FiSun className="w-3.5 h-3.5 text-[#f5ba41]" />
+              )}
+            </button>
+            <button
+              onClick={() => setLanguage(isEn ? "ar" : "en")}
+              className="px-2.5 py-1 text-xs font-bold rounded-full bg-[#FBFAF6] dark:bg-white/10 text-[#111e10] dark:text-white border border-[#1F9D2F]/20 dark:border-white/15"
+            >
+              {isEn ? "عربي" : "EN"}
             </button>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-full bg-white/60 dark:bg-white/10 text-neutral-950 dark:text-white border border-white/80 dark:border-white/20 hover:bg-white dark:hover:bg-white/20 transition-colors"
+              className="p-2 rounded-full bg-[#1F9D2F] text-white"
               aria-label="Toggle Navigation"
             >
               {isMenuOpen ? (
-                <FiX className="w-5 h-5" />
+                <FiX className="w-4 h-4" />
               ) : (
-                <FiMenu className="w-5 h-5" />
+                <FiMenu className="w-4 h-4" />
               )}
             </button>
           </div>
         </nav>
 
-        {/* ── Modern Floating Mobile Drawer ── */}
+        {/* ── Mobile Navigation Drawer ── */}
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
@@ -247,37 +249,46 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="lg:hidden mt-2 bg-white/95 dark:bg-[#0c160e]/98 backdrop-blur-2xl border border-neutral-200/80 dark:border-white/15 px-6 py-6 shadow-2xl rounded-3xl"
+              className="lg:hidden mt-2 bg-white/95 dark:bg-[#0e1a10]/95 backdrop-blur-2xl border border-[#1F9D2F]/20 dark:border-white/15 px-5 py-5 shadow-2xl rounded-3xl"
             >
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1.5">
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className={`px-4 py-2.5 rounded-xl text-base font-bold transition-colors ${
+                    className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                       router.pathname === link.href
-                        ? "bg-[#1b2b1a] dark:bg-[#22c55e] text-white dark:text-neutral-950"
-                        : "text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-white/10"
+                        ? "bg-[#1F9D2F] text-white"
+                        : "text-[#111e10] dark:text-neutral-100 hover:bg-[#1F9D2F]/10 dark:hover:bg-white/10"
                     }`}
                   >
                     {link.label}
                   </Link>
                 ))}
-                <div className="pt-2 border-t border-neutral-100 dark:border-white/10 flex flex-col gap-2">
-                  <Link
-                    href="/catalog"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="px-4 py-2 text-sm font-semibold text-neutral-600 dark:text-neutral-300"
-                  >
-                    {language === "en" ? "Product Catalog" : "كتالوج المنتجات"}
-                  </Link>
+                <div className="pt-2 mt-1 border-t border-neutral-100 dark:border-white/10 flex flex-col gap-2">
+                  <div className="flex gap-2">
+                    <Link
+                      href="/catalog"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex-1 text-center px-3 py-2 rounded-xl text-xs font-bold bg-[#FBFAF6] dark:bg-white/10 text-[#111e10] dark:text-neutral-200 border border-[#1F9D2F]/15"
+                    >
+                      {isEn ? "Catalog" : "الكتالوج"}
+                    </Link>
+                    <Link
+                      href="/export"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex-1 text-center px-3 py-2 rounded-xl text-xs font-bold bg-[#FBFAF6] dark:bg-white/10 text-[#111e10] dark:text-neutral-200 border border-[#1F9D2F]/15"
+                    >
+                      {isEn ? "Export Hub" : "التصدير"}
+                    </Link>
+                  </div>
                   <Link
                     href="/contact"
                     onClick={() => setIsMenuOpen(false)}
-                    className="mt-2 w-full py-3 rounded-full bg-[#1b2b1a] dark:bg-[#22c55e] text-white dark:text-neutral-950 font-bold text-center text-sm shadow-lg flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-full bg-[#f5ba41] text-[#111e10] font-bold text-center text-sm shadow-lg flex items-center justify-center gap-2"
                   >
-                    <span>{language === "en" ? "Contact US" : "اتصل بنا"}</span>
+                    <span>{isEn ? "Get Export Quote" : "اطلب تسعير تصدير"}</span>
                     <FiArrowRight />
                   </Link>
                 </div>
